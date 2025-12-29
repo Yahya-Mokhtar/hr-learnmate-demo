@@ -1,8 +1,12 @@
 import streamlit as st
 from datetime import datetime, timedelta
 
-st.set_page_config(page_title="HR LearnMate", layout="centered")
-st.title("🏦 HR LearnMate")
+# Professional Avatars
+CHATBOT_AVATAR = "https://www.shutterstock.com/image-illustration/3d-ai-chatbot-head-chat-600nw-2699788035.jpg"  # Sleek 3D AI assistant
+USER_AVATAR = "https://media.istockphoto.com/id/1191487541/vector/personal-info-data-icon-identification-card-icon-personal-info-data-icon-user-or-profile.jpg?s=612x612&w=0&k=20&c=Sx-EKSpX-KUcAT4bGqWvtv3xW5M1-HX84QxF8IJsY0A="  # Clean professional user profile icon
+
+st.set_page_config(page_title="NBEEDU-Capsule", layout="centered")
+st.title("🏦 NBEEDU-Capsule")
 st.subheader("AI Learning Assistant for HR Employees")
 
 # ---------------- ROLE + LEVEL BASED COURSES ----------------
@@ -117,15 +121,16 @@ if st.session_state.hr_role:
             init_state()
             st.rerun()
 
-# ---------------- CHAT HISTORY ----------------
+# ---------------- CHAT HISTORY WITH PROFESSIONAL AVATARS ----------------
 for msg in st.session_state.messages:
-    with st.chat_message(msg["role"]):
+    avatar = CHATBOT_AVATAR if msg["role"] == "assistant" else USER_AVATAR
+    with st.chat_message(msg["role"], avatar=avatar):
         st.markdown(msg["content"], unsafe_allow_html=True)
 
 # ---------------- WELCOME ----------------
 if not st.session_state.messages:
     welcome = (
-        "👋 **Welcome to HR LearnMate!**\n\n"
+        "👋 **Welcome to NBEEDU-Capsule!**\n\n"
         "I'm your personal AI learning coach for HR at our bank.\n\n"
         "**What is your current HR role?**\n"
         "(e.g., Recruitment, Payroll, Learning & Development)"
@@ -138,7 +143,7 @@ if not st.session_state.messages:
 user_input = st.chat_input("Type your message...")
 if user_input:
     st.session_state.messages.append({"role": "user", "content": user_input})
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar=USER_AVATAR):
         st.markdown(user_input)
     
     lower = user_input.lower().strip()
@@ -291,7 +296,7 @@ if user_input:
 
     # Append and display response
     st.session_state.messages.append({"role": "assistant", "content": response})
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=CHATBOT_AVATAR):
         st.markdown(response, unsafe_allow_html=True)
     st.rerun()
 
